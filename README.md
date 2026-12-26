@@ -24,10 +24,10 @@ Flutter App  <── HTTP / JSON + JWT ──>  Node.js / Express API (Render)  
 
 ## API Adresi (Render)
 
-Backend **Render** üzerinde barındırılacak şekilde yapılandırılmıştır (`render.yaml`).
+Backend **Render** üzerinde barındırılmaktadır (`render.yaml`).
 
-- **Canlı API:** `https://<RENDER-SERVICE>.onrender.com/api`
-- **Sağlık Kontrolü:** `GET /api/health`
+- **Canlı API:** `https://studymate-api-setn.onrender.com/api`
+- **Sağlık Kontrolü:** `https://studymate-api-setn.onrender.com/api/health`
 
 ### Başlıca Endpoint'ler
 
@@ -58,9 +58,11 @@ _(İsteğe bağlı olarak yerelde çalıştırmak için `backend/.env.example` d
 
 ### 2. Flutter Uygulamasını Çalıştırma
 
+Uygulama varsayılan olarak canlı Render API'sine (`https://studymate-api-setn.onrender.com/api`) bağlıdır:
+
 ```powershell
 flutter pub get
-
-# Render canlı backend ile çalıştırma
-flutter run -d chrome --dart-define=API_BASE_URL=https://<YOUR-RENDER-SERVICE>.onrender.com/api
+flutter run -d chrome   # veya Android Emulator / gerçek telefon için: flutter run
 ```
+
+_(İsteğe bağlı olarak yerel backend ile çalıştırmak için: `flutter run -d chrome --dart-define=API_BASE_URL=http://localhost:5000/api`)_

@@ -46,16 +46,25 @@ class AuthService extends ChangeNotifier {
 
         try {
           final data = await apiClient.get('/auth/me');
-          final freshUser = UserModel.fromJson(data['user'] as Map<String, dynamic>);
-          _currentUser = freshUser;
-          await _tokenStorage.saveUser(freshUser);
+          final userJson = data['user'];
+          if (userJson is Map<String, dynamic>) {
+            final freshUser = UserModel.fromJson(userJson);
+            _currentUser = freshUser;
+            await _tokenStorage.saveUser(freshUser);
+          } else {
+            await _clearLocalSession();
+          }
         } on ApiException catch (e) {
           if (e.isUnauthorized) {
             await _clearLocalSession();
           }
           // If backend is temporarily offline, keep cached user so UI can show retry
+        } catch (_) {
+          await _clearLocalSession();
         }
       }
+    } catch (_) {
+      await _clearLocalSession();
     } finally {
       _isInitializing = false;
       notifyListeners();

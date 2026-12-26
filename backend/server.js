@@ -25,6 +25,21 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
+// Root info endpoint so opening the Render URL directly does not return 404
+app.get('/', (_req, res) => {
+  res.json({
+    status: 'ok',
+    service: 'StudyMate API',
+    message:
+      'StudyMate REST API is running. Use the Flutter app to access the interface.',
+    health: '/api/health',
+    endpoints: {
+      auth: '/api/auth',
+      groups: '/api/groups',
+    },
+  });
+});
+
 // Health check endpoint (useful during live demo & debugging)
 app.get('/api/health', (_req, res) => {
   res.json({
